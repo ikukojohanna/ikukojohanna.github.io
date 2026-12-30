@@ -1,0 +1,18 @@
+# Information for this work on the website. Change the text after each colon.
+# Leave a line empty after the colon to hide it. Lines starting with # are notes and are not shown.
+# Images: the photos in this folder, in the order they appear (1 = 1.jpg).
+# Captions: add a line like "Caption 2: Untitled, 2026, ..." to show text under photo 2.
+# Details: for several works in one entry, write "Details:" and the lines below it; an empty line starts the next work.
+# Links: any other line, e.g. "Press review: https://..." becomes a link with that name.
+
+Title: Memory Aids
+Year: 04.11.2022–14.01.2023
+Materials: 
+Dimensions: 
+Place: Shore Gallery, Vienna
+Images: 1, 2, 3, 4, 5, 7, 8, 9
+Caption 3: Landscape in Drag (score), 2022, canvas, epoxy clay, wire mesh, steel rings, wood, 110×135 cm
+Caption 4: A Path (score), 2022, canvas, epoxy clay, wire mesh, steel rings, wood, 135×110 cm
+Caption 5: World, Come Back to Me, 2022, oil on folded canvas, 70 × 60 cm
+Caption 8: As A Minor is to C, 2022, bronze cast, steel rings, spotlights, LEDs, epoxy clay, variable dimensions
+Text: https://shore-gallery.eu/assets/Johanna%20Odersky%20-%20Memory%20Aids%3B%20at%20Shore%20Gallery%20Paper.pdf
