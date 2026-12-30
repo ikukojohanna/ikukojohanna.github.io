@@ -1,0 +1,26 @@
+# Information for this work on the website. Change the text after each colon.
+# Leave a line empty after the colon to hide it. Lines starting with # are notes and are not shown.
+# Images: the photos in this folder, in the order they appear (1 = 1.jpg).
+# Captions: add a line like "Caption 2: Untitled, 2026, ..." to show text under photo 2.
+# Details: for several works in one entry, write "Details:" and the lines below it; an empty line starts the next work.
+# Links: any other line, e.g. "Press review: https://..." becomes a link with that name.
+
+Title: Paintings
+List title: Paintings (2020–2021)
+Year: 2020–2021
+Materials: Oil on folded canvas
+Dimensions: 
+Place: 
+Images: 1, 2, 3, 4, 7s2, 7s1, 5, 5b, 9, 11
+Caption 1: Echolalia, 2021, oil on folded canvas, 85 × 90 cm
+Caption 3: Adrift in Time with No Land in Sight, 2020, oil on folded canvas, 70 × 65 cm
+Caption 5: Topographical Souvenir II, 2020, oil on folded canvas, 90 × 95 cm
+Caption 7s2: Topographical Souvenir I, 2021, oil on folded canvas, 65 × 60 cm
+Caption 7s1: Installation view, left: Pedro Herrero Ferrán, Low Flight, 2021
+Caption 9: Days, Moons, Seasons, Do Well with a Spinning Mind, 2020, oil on folded canvas, 60 × 60 cm
+Caption 11: Losing Count, 2020, oil on folded canvas, 65 × 75 cm
+
+Text: paintings-text.pdf
+
+# Photos listed here show on the draft only, not on the main site (5b = side view of Topographical Souvenir II).
+Draft only: 5b, 9, 11

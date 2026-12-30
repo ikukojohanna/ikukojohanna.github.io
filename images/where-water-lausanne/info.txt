@@ -1,0 +1,14 @@
+# Information for this work on the website. Change the text after each colon.
+# Leave a line empty after the colon to hide it. Lines starting with # are notes and are not shown.
+# Images: the photos in this folder, in the order they appear (1 = 1.jpg).
+# Captions: add a line like "Caption 2: Untitled, 2026, ..." to show text under photo 2.
+# Details: for several works in one entry, write "Details:" and the lines below it; an empty line starts the next work.
+# Links: any other line, e.g. "Press review: https://..." becomes a link with that name.
+
+Title: Where Water Touches All Around
+Year: 2021
+Materials: Folding rules, spray paint,
+Materials: styrofoam, epoxy
+Dimensions: 140 × 160 × 160 cm
+Place: 
+Images: 1, 2, video.mp4
