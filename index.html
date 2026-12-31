@@ -53,16 +53,34 @@ html{scroll-snap-type:y proximity}
 #info .det em{font-style:italic}
 #info .links a{text-decoration:none}
 #info .links a:hover{font-weight:500}
+/* gallery lines stay as they are on hover; only the pointer shows they are links */
+#info a.place:hover,#info a.place:active{font-weight:400}
+/* the link arrow is drawn, not typed: iPhones turn the ↗ character into a blue emoji */
+.arrow{display:inline-block;width:.6em;height:.6em;vertical-align:.05em;overflow:visible}
+.arrow path{fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:square}
+#info .links a:hover .arrow path{stroke-width:1.35}
 .work figure{margin:0 auto 2.5em;width:min(100%,calc((100vh - 160px)*1.5))}
 .work figcaption{margin-top:.35em}
 /* one column: every photo has the same width, landscape or upright */
 .work img,.work video{display:block;width:100%;height:auto}
+/* clicking a photo shows it alone, as large as the screen allows; click, tap or Esc closes it */
+/* the pointer over a photo is a thin + (open) and over the opened photo a thin − (close) */
+.work img{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22none%22%20stroke-linecap%3D%22square%22%3E%3Cg%20stroke%3D%22%23fff%22%20stroke-width%3D%223.2%22%3E%3Cpath%20d%3D%22M4%2010h12M10%204v12%22/%3E%3C/g%3E%3Cg%20stroke%3D%22%23000%22%20stroke-width%3D%221.1%22%3E%3Cpath%20d%3D%22M4%2010h12M10%204v12%22/%3E%3C/g%3E%3C/svg%3E") 10 10,zoom-in}
+.zoom{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22none%22%20stroke-linecap%3D%22square%22%3E%3Cg%20stroke%3D%22%23fff%22%20stroke-width%3D%223.2%22%3E%3Cpath%20d%3D%22M4%2010h12%22/%3E%3C/g%3E%3Cg%20stroke%3D%22%23000%22%20stroke-width%3D%221.1%22%3E%3Cpath%20d%3D%22M4%2010h12%22/%3E%3C/g%3E%3C/svg%3E") 10 10,zoom-out}
+:root.dark .work img{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22none%22%20stroke-linecap%3D%22square%22%3E%3Cg%20stroke%3D%22%23000%22%20stroke-width%3D%223.2%22%3E%3Cpath%20d%3D%22M4%2010h12M10%204v12%22/%3E%3C/g%3E%3Cg%20stroke%3D%22%23fff%22%20stroke-width%3D%221.1%22%3E%3Cpath%20d%3D%22M4%2010h12M10%204v12%22/%3E%3C/g%3E%3C/svg%3E") 10 10,zoom-in}
+:root.dark .zoom{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22none%22%20stroke-linecap%3D%22square%22%3E%3Cg%20stroke%3D%22%23000%22%20stroke-width%3D%223.2%22%3E%3Cpath%20d%3D%22M4%2010h12%22/%3E%3C/g%3E%3Cg%20stroke%3D%22%23fff%22%20stroke-width%3D%221.1%22%3E%3Cpath%20d%3D%22M4%2010h12%22/%3E%3C/g%3E%3C/svg%3E") 10 10,zoom-out}
+.zoom{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:14px;background:var(--bg);opacity:0;transition:opacity .2s}
+.zoom.on{opacity:1}
+.zoom[hidden]{display:none}
+.zoom img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+:root.zoomed{overflow:hidden}
+@media(prefers-reduced-motion:reduce){.zoom{transition:none}}
 .work svg,.blog svg{display:block;width:100%;height:auto;background:var(--soft)}
 .blog ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.5em;max-width:900px}
 .blog li span{display:block;margin-top:.2em}
 .note{color:var(--mid);margin-top:3em}
 @media(min-width:50rem){
- .idx{position:fixed;top:calc(2.5em + 34px);bottom:14px;width:18%;margin:0;overflow-y:auto;overscroll-behavior:contain;padding-right:.5em;scrollbar-width:none;z-index:40}
+ .idx{position:fixed;top:calc(2.5em + 34px);bottom:14px;width:18%;margin:0;overflow-y:auto;padding-right:.5em;scrollbar-width:none;z-index:40}
  .idx::-webkit-scrollbar{display:none}
  main{margin-inline:calc(18% + .5em);padding-top:calc(2.5em + 26px)}
  main .about{margin-left:11vw}
@@ -98,6 +116,9 @@ const build=list=>list.map((w,i)=>({t:w.title||'Untitled',lt:w.listTitle||'',bg:
  text:(Array.isArray(w.text)?w.text:w.text?[w.text]:[]).map(String),
  links:(w.links||[]).filter(l=>Array.isArray(l)&&(/^https?:\/\//.test(l[1])||/\.(pdf|html?)$/i.test(l[1]))).map(([t,u])=>({t,u:/^https?:\/\//.test(u)?u:(w.folder?'images/'+w.folder.split('/').map(encodeURIComponent).join('/')+'/':'')+String(u).split('/').map(encodeURIComponent).join('/')})),
  imgs:(w.images||[]).map(x=>Array.isArray(x)?{f:x[0],c:x[1]}:{f:x,c:''})}));
+/* a Place line that names a gallery (list in works.js) links, as a whole line, to its website */
+const placeHtml=p=>String(p).split('\n').map(line=>{const g=Object.entries(window.PLACES||{}).find(([n])=>line.includes(n));return g?`<a class="place" href="${esc(g[1])}" target="_blank" rel="noopener">${esc(line)}</a>`:esc(line)}).join('<br>');
+const ARROW='<svg class="arrow" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 8.5 8.5 1.5M3 1.5h5.5V7"/></svg>';
 let works=build(window.WORKS||[]);
 /* details: one paragraph per work, its first line (the title) in italics */
 const detHtml=w=>String(w.det||'').trim()?String(w.det).trim().split(/\n\s*\n/).map(par=>{const ls=par.split('\n').map(s=>esc(s.trim())).filter(Boolean);return ls.length?`<p class="det"><em>${ls[0]}</em>${ls.slice(1).map(l=>'<br>'+l).join('')}</p>`:''}).join(''):'';
@@ -154,7 +175,7 @@ function work(w){
  const list=w.imgs.length?w.imgs:[{},{},{}];
  const n=list.length;
  /* the work's title, year and links take the place of the list */
- $('info').innerHTML=`<h1${detHtml(w)?' class="vh"':''}>${t}</h1>${[y,esc(w.m).replace(/\n/g,'<br>'),esc(w.d),esc(w.pl).replace(/\n/g,'<br>')].filter(Boolean).length?`<p>${[y,esc(w.m).replace(/\n/g,'<br>'),esc(w.d),esc(w.pl).replace(/\n/g,'<br>')].filter(Boolean).join('<br>')}</p>`:''}${detHtml(w)}${w.links.length?`<p class="links">${w.links.map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)} ↗</a>`).join('<br>')}</p>`:''}`;
+ $('info').innerHTML=`<h1${detHtml(w)?' class="vh"':''}>${t}</h1>${[y,esc(w.m).replace(/\n/g,'<br>'),esc(w.d),placeHtml(w.pl)].filter(Boolean).length?`<p>${[y,esc(w.m).replace(/\n/g,'<br>'),esc(w.d),placeHtml(w.pl)].filter(Boolean).join('<br>')}</p>`:''}${detHtml(w)}${w.links.length?`<p class="links">${w.links.map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}&nbsp;${ARROW}</a>`).join('<br>')}</p>`:''}`;
  watchText();
  main.innerHTML=`<article class="work" aria-label="${t}">
  ${list.map((im,i)=>{
@@ -202,7 +223,23 @@ document.addEventListener('click',e=>{
   window.scrollTo(0,0);
  }).catch(()=>{});
 });
+/* photo on its own: arrow keys move to the previous/next photo of the same work */
+let zoomEl=null;
+function zoomShow(img){
+ if(!zoomEl){zoomEl=document.createElement('div');zoomEl.className='zoom';zoomEl.setAttribute('role','dialog');zoomEl.setAttribute('aria-modal','true');
+  zoomEl.innerHTML='<img alt="">';zoomEl.addEventListener('click',zoomClose);document.body.append(zoomEl)}
+ zoomEl.from=img;const z=zoomEl.querySelector('img');z.src=img.currentSrc||img.src;z.alt=img.alt;zoomEl.setAttribute('aria-label',img.alt);
+ document.documentElement.classList.add('zoomed');zoomEl.hidden=false;requestAnimationFrame(()=>zoomEl.classList.add('on'));
+}
+function zoomClose(){if(!zoomEl||zoomEl.hidden)return;zoomEl.classList.remove('on');zoomEl.hidden=true;document.documentElement.classList.remove('zoomed')}
+main.addEventListener('click',e=>{const img=e.target.closest('.work img');if(img)zoomShow(img)});
+addEventListener('keydown',e=>{
+ if(!zoomEl||zoomEl.hidden)return;
+ if(e.key==='Escape')zoomClose();
+ else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const all=[...main.querySelectorAll('.work img')],i=all.indexOf(zoomEl.from),n=all[i+(e.key==='ArrowRight'?1:-1)];if(n)zoomShow(n)}
+});
 addEventListener('hashchange',route);
+addEventListener('hashchange',zoomClose);
 /* each work's folder can hold an info.txt ("Title: …", "Year: …", "Images: 1, 3, 2", "Press review: https://…");
    when present it replaces that work's details from works.js */
 const DRAFT=false;

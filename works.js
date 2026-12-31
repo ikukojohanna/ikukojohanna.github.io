@@ -38,6 +38,15 @@
   File names are best without spaces, e.g. "1.jpg" or "detail-2.jpg".
 */
 
+/* Galleries and spaces: wherever one of these names appears in a work's "Place:" line,
+   that whole line links to the website (no arrow; it turns bold when you hover over it). */
+window.PLACES = {
+  "Hillside": "https://hillside.page",
+  "Shore Gallery": "https://shore-gallery.eu",
+  "Galerie 1900–2000": "https://galerie1900-2000.com",
+  "Sans titre": "https://sanstitre.gallery",
+};
+
 window.WORKS = [
   { title: "6 circles, 20 pairs", year: 2026, materials: "Folding rules, wood, screws", dimensions: "Variable dimensions", folder: "6-circles-20-pairs", images: ["1.jpg", "3.jpg", "4.jpg", "5.jpg"] },
   { title: "Of Bodies, Of Cities", year: "11.07.–09.08.2026", materials: "", place: "Hillside, Berlin", folder: "of-bodies-of-cities", images: ["1.jpg", ["2.jpg", "6 circles, 20 pairs, 2026, folding rules, wood, screws, variable dimensions"], "3.jpg", "4.jpg", ["5.jpg", "Untitled, 2026, acrylic on folded canvas, 32×48 cm & Untitled, 2026, acrylic on folded canvas, 31×35 cm"], "6.jpg", "7.jpg", "8.jpg"],
