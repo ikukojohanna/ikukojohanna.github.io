@@ -14,7 +14,8 @@ body{padding:14px;color:var(--ink);background:var(--bg);font-size:16px;line-heig
 ::selection{color:var(--bg);background:var(--ink)}
 a{color:var(--ink);text-decoration:none}
 /* links turn bold on hover instead of underlined */
-a:hover,a:active{font-weight:500}
+/* bold on hover only with a mouse or trackpad: on touch screens a tapped link would stay bold */
+@media(hover:hover){a:hover,a:active{font-weight:500}}
 a:focus-visible{text-decoration:underline}
 a:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
 li{list-style:none}
@@ -31,7 +32,7 @@ main{font-size:13.6px;line-height:1.5;padding:2em 0 3em}
 .about p{max-width:34em}
 main .about p+p{margin-top:1.2em}
 main .about p+.mail{margin-top:0}
-main .about .mail a:hover{font-weight:500}
+@media(hover:hover){main .about .mail a:hover{font-weight:500}}
 main .about .note{margin-top:2.5em}
 #info h1{font-size:inherit;font-weight:400;font-style:italic}
 /* the text gets its own screen at the end: photos scroll away, text settles in the middle */
@@ -52,13 +53,13 @@ html{scroll-snap-type:y proximity}
 #info .vh+.det{margin-top:0}
 #info .det em{font-style:italic}
 #info .links a{text-decoration:none}
-#info .links a:hover{font-weight:500}
+@media(hover:hover){#info .links a:hover{font-weight:500}}
 /* gallery lines stay as they are on hover; only the pointer shows they are links */
-#info a.place:hover,#info a.place:active{font-weight:400}
+@media(hover:hover){#info a.place:hover,#info a.place:active{font-weight:400}}
 /* the link arrow is drawn, not typed: iPhones turn the ↗ character into a blue emoji */
 .arrow{display:inline-block;width:.6em;height:.6em;vertical-align:.05em;overflow:visible}
 .arrow path{fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:square}
-#info .links a:hover .arrow path{stroke-width:1.35}
+@media(hover:hover){#info .links a:hover .arrow path{stroke-width:1.35}}
 .work figure{margin:0 auto 2.5em;width:min(100%,calc((100vh - 160px)*1.5))}
 .work figcaption{margin-top:.35em}
 /* one column: every photo has the same width, landscape or upright */
@@ -92,7 +93,7 @@ html{scroll-snap-type:y proximity}
 .essay sup{font-size:.7em;line-height:0}
 .essay ol{margin-top:2.5em;padding-left:1.4em;font-size:11px}
 .essay .back{display:inline-block;margin-bottom:2.5em;text-decoration:none}
-.essay .back:hover{font-weight:500}
+@media(hover:hover){.essay .back:hover{font-weight:500}}
 </style>
 </head>
 <body>
