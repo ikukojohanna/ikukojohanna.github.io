@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en" data-paths="1"><head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Everyday Encores – Johanna Odersky</title>
+<style>
+:root,:root[data-theme]{color-scheme:light;--bg:#fff;--ink:#000;--soft:#ededed;--mid:#c9c9c9}
+:root.dark,:root.dark[data-theme]{color-scheme:dark;--bg:#000;--ink:#fff;--soft:#1c1c1c;--mid:#5a5a5a}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;min-width:0}
+html{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;letter-spacing:0;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;background:var(--bg)}
+body{padding:14px;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.5;overflow-x:clip}
+::selection{color:var(--bg);background:var(--ink)}
+a{color:var(--ink);text-decoration:none}
+/* links turn bold on hover instead of underlined */
+/* bold on hover only with a mouse or trackpad: on touch screens a tapped link would stay bold */
+@media(hover:hover){a:hover,a:active{font-weight:500}}
+a:focus-visible{text-decoration:underline}
+a:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
+li{list-style:none}
+hr{border:0;margin-top:1em}
+header{position:fixed;inset:14px 14px auto 14px;font-size:13.6px;line-height:1.4;z-index:50;pointer-events:none}
+header a{pointer-events:auto}
+.l{position:absolute;left:0;top:0}
+.r{position:absolute;right:0;top:0;text-align:right}
+.r a+a{margin-left:1em}
+.idx{font-size:13.6px;line-height:1.5;margin-top:4em}
+.idx li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.idx li:hover{overflow:visible}
+main{font-size:13.6px;line-height:1.5;padding:2em 0 3em}
+.about p{max-width:34em}
+main .about p+p{margin-top:1.2em}
+main .about p+.mail{margin-top:0}
+@media(hover:hover){main .about .mail a:hover{font-weight:500}}
+main .about .note{margin-top:2.5em}
+#info h1{font-size:inherit;font-weight:400;font-style:italic}
+/* the text gets its own screen at the end: photos scroll away, text settles in the middle */
+html{scroll-snap-type:y proximity}
+.after{max-width:46em;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:4em 0;scroll-snap-align:center;opacity:.15;transition:opacity .9s ease}
+.after.in{opacity:1}
+@media(prefers-reduced-motion:reduce){.after{opacity:1;transition:none}}
+
+.after .text p+p{margin-top:.75em}
+.after .text p{white-space:pre-line}
+.after .links{margin-top:1em}
+.after .links a{text-decoration:underline}
+#info{margin-bottom:1.5em}
+#info .links{margin-top:2.5em}
+#info .det{margin-top:1em}
+/* works with their own details: the combined title stays in the list only */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#info .vh+.det{margin-top:0}
+#info .det em{font-style:italic}
+#info .links a{text-decoration:none}
+@media(hover:hover){#info .links a:hover{font-weight:500}}
+/* gallery lines stay as they are on hover; only the pointer shows they are links */
+@media(hover:hover){#info a.place:hover,#info a.place:active{font-weight:400}}
+/* the link arrow is drawn, not typed: iPhones turn the ↗ character into a blue emoji */
+.arrow{display:inline-block;width:.6em;height:.6em;vertical-align:.05em;overflow:visible}
+.arrow path{fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:square}
+@media(hover:hover){#info .links a:hover .arrow path{stroke-width:1.35}}
+.work figure{margin:0 auto 2.5em;width:min(100%,calc((100vh - 160px)*1.5))}
+.work figcaption{margin-top:.35em}
+/* one column: every photo has the same width, landscape or upright */
+.work img,.work video{display:block;width:100%;height:auto}
+/* clicking a photo shows it alone, as large as the screen allows; click, tap or Esc closes it */
+/* the pointer over a photo is a thin + (open) and over the opened photo a thin − (close) */
+.work img{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22none%22%20stroke-linecap%3D%22square%22%3E%3Cg%20stroke%3D%22%23fff%22%20stroke-width%3D%223.2%22%3E%3Cpath%20d%3D%22M4%2010h12M10%204v12%22/%3E%3C/g%3E%3Cg%20stroke%3D%22%23000%22%20stroke-width%3D%221.1%22%3E%3Cpath%20d%3D%22M4%2010h12M10%204v12%22/%3E%3C/g%3E%3C/svg%3E") 10 10,zoom-in}
+.zoom{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22none%22%20stroke-linecap%3D%22square%22%3E%3Cg%20stroke%3D%22%23fff%22%20stroke-width%3D%223.2%22%3E%3Cpath%20d%3D%22M4%2010h12%22/%3E%3C/g%3E%3Cg%20stroke%3D%22%23000%22%20stroke-width%3D%221.1%22%3E%3Cpath%20d%3D%22M4%2010h12%22/%3E%3C/g%3E%3C/svg%3E") 10 10,zoom-out}
+:root.dark .work img{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22none%22%20stroke-linecap%3D%22square%22%3E%3Cg%20stroke%3D%22%23000%22%20stroke-width%3D%223.2%22%3E%3Cpath%20d%3D%22M4%2010h12M10%204v12%22/%3E%3C/g%3E%3Cg%20stroke%3D%22%23fff%22%20stroke-width%3D%221.1%22%3E%3Cpath%20d%3D%22M4%2010h12M10%204v12%22/%3E%3C/g%3E%3C/svg%3E") 10 10,zoom-in}
+:root.dark .zoom{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22none%22%20stroke-linecap%3D%22square%22%3E%3Cg%20stroke%3D%22%23000%22%20stroke-width%3D%223.2%22%3E%3Cpath%20d%3D%22M4%2010h12%22/%3E%3C/g%3E%3Cg%20stroke%3D%22%23fff%22%20stroke-width%3D%221.1%22%3E%3Cpath%20d%3D%22M4%2010h12%22/%3E%3C/g%3E%3C/svg%3E") 10 10,zoom-out}
+.zoom{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:14px;background:var(--bg);opacity:0;transition:opacity .2s}
+.zoom.on{opacity:1}
+.zoom[hidden]{display:none}
+.zoom img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+:root.zoomed{overflow:hidden}
+@media(prefers-reduced-motion:reduce){.zoom{transition:none}}
+.work svg,.blog svg{display:block;width:100%;height:auto;background:var(--soft)}
+.blog ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.5em;max-width:900px}
+.blog li span{display:block;margin-top:.2em}
+.note{color:var(--mid);margin-top:3em}
+@media(min-width:50rem){
+ .idx{position:fixed;top:calc(2.5em + 34px);bottom:14px;width:18%;margin:0;overflow-y:auto;padding-right:.5em;scrollbar-width:none;z-index:40}
+ .idx::-webkit-scrollbar{display:none}
+ main{margin-inline:calc(18% + .5em);padding-top:calc(2.5em + 26px)}
+ main .about{margin-left:11vw}
+}
+/* a text page from the work's folder (e.g. an exhibition text) shows in place of the photos */
+.essay{max-width:38em;margin:0 auto}
+.essay p+p,.essay blockquote,.essay blockquote+p{margin-top:.75em}
+.essay blockquote{margin-left:2em}
+.essay sup{font-size:.7em;line-height:0}
+.essay ol{margin-top:2.5em;padding-left:1.4em;font-size:11px}
+.essay .back{display:inline-block;margin-bottom:2.5em;text-decoration:none}
+@media(hover:hover){.essay .back:hover{font-weight:500}}
+</style>
+<meta name="description" content="Everyday Encores.">
+<link rel="canonical" href="https://johannaodersky.com/everyday-encores/">
+<meta property="og:title" content="Everyday Encores – Johanna Odersky">
+<meta property="og:url" content="https://johannaodersky.com/everyday-encores/">
+<meta property="og:image" content="https://johannaodersky.com/images/everyday-encores/johanna-odersky-everyday-encores-1c.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Everyday Encores","url":"https://johannaodersky.com/everyday-encores/","description":"Everyday Encores.","author":{"@type":"Person","name":"Johanna Odersky","url":"https://johannaodersky.com/"},"image":[{"@type":"ImageObject","contentUrl":"https://johannaodersky.com/images/everyday-encores/johanna-odersky-everyday-encores-1c.jpg","description":"Johanna Odersky, Everyday Encores, image 1 of 6"},{"@type":"ImageObject","contentUrl":"https://johannaodersky.com/images/everyday-encores/johanna-odersky-everyday-encores-3c.jpg","description":"Johanna Odersky, Everyday Encores, image 3 of 6"},{"@type":"ImageObject","contentUrl":"https://johannaodersky.com/images/everyday-encores/johanna-odersky-everyday-encores-2b.jpg","description":"Johanna Odersky, Everyday Encores, image 5 of 6"},{"@type":"ImageObject","contentUrl":"https://johannaodersky.com/images/everyday-encores/johanna-odersky-everyday-encores-6.jpg","description":"Johanna Odersky, Everyday Encores, image 6 of 6"}]}</script>
+</head>
+<body>
+<header>
+ <div class="l"><a href="/" id="nav-works" class="on">Works</a></div>
+ <div class="r">
+  <a href="/info/" id="nav-about">Info</a>
+ </div>
+</header>
+<nav class="idx" aria-label="Works"><ul id="list" hidden=""><li><a href="/6-circles-20-pairs/">6 circles, 20 pairs</a></li><li><a href="/of-bodies-of-cities/">Of Bodies, Of Cities</a></li><li><a href="/everyday-encores/" class="on">Everyday Encores</a></li><li><a href="/memory-aids/">Memory Aids</a></li><li><a href="/where-water-touches-all-around/">Where Water Touches All Around</a></li><li><a href="/voyeuse/">Voyeuse</a></li><li><a href="/paintings/">Paintings (2020–2021)</a></li><li><a href="/time-keepers/">Time Keepers</a></li></ul><div id="info"><h1 class="vh">Everyday Encores</h1><p class="det"><em>Everyday Encores</em><br>2024<br>three-channel video and sound,<br>12 min</p><p class="det"><em>Nowhere to Stand</em><br>2020<br>forged steel<br>100 × 100 × 120 cm</p></div></nav>
+<main id="main"><article class="work" aria-label="Everyday Encores">
+ <figure><img src="images/everyday-encores/johanna-odersky-everyday-encores-1c.jpg" alt="Johanna Odersky, Everyday Encores, image 1 of 6" loading="eager"></figure><figure><video src="images/everyday-encores/johanna-odersky-everyday-encores-video.mp4" poster="images/everyday-encores/johanna-odersky-everyday-encores-video.jpg" controls="" playsinline="" preload="none" aria-label="Everyday Encores, video"></video></figure><figure><img src="images/everyday-encores/johanna-odersky-everyday-encores-3c.jpg" alt="Johanna Odersky, Everyday Encores, image 3 of 6" loading="lazy"></figure><figure><video src="images/everyday-encores/johanna-odersky-everyday-encores-video2.mp4" poster="images/everyday-encores/johanna-odersky-everyday-encores-video2.jpg" controls="" playsinline="" preload="none" aria-label="Everyday Encores, video"></video></figure><figure><img src="images/everyday-encores/johanna-odersky-everyday-encores-2b.jpg" alt="Johanna Odersky, Everyday Encores, image 5 of 6" loading="lazy"></figure><figure><img src="images/everyday-encores/johanna-odersky-everyday-encores-6.jpg" alt="Johanna Odersky, Everyday Encores, image 6 of 6" loading="lazy"></figure></article></main>
+
+<script src="works.js?v=ad5739e569"></script>
+<script>/* entries marked hidden: true are kept in works.js but not shown; draftOnly ones only show in the draft */window.WORKS=(window.WORKS||[]).filter(w=>!w.hidden&&!w.draftOnly)</script>
+<script>
+{
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const slug=v=>String(v).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+/* on johannaodersky.com (built by build-site.mjs) every work has its own address, e.g. /time-keepers/;
+   the drafts use #w-time-keepers. ARTIST goes only into hidden text: photo descriptions and the tab title */
+const PATHS=document.documentElement.dataset.paths==='1',ARTIST='Johanna Odersky';
+const href=k=>!PATHS?'#'+k:!k||k==='works'?'/':k==='about'?'/info/':'/'+k.replace(/^w-/,'')+'/';
+const here=()=>{if(!PATHS)return location.hash.slice(1);const p=location.pathname.replace(/^\/+|\/+$/g,'');return !p?'':p==='info'?'about':'w-'+p};
+const build=list=>list.map((w,i)=>({t:w.title||'Untitled',lt:w.listTitle||'',bg:w.background||'',y:w.year??'',m:w.materials||'',d:w.dimensions||'',pl:w.place||'',det:w.details||'',
+ id:'w-'+slug(w.address||w.folder||w.title||i),folder:w.folder||'',seed:i+3,
+ text:(Array.isArray(w.text)?w.text:w.text?[w.text]:[]).map(String),
+ links:(w.links||[]).filter(l=>Array.isArray(l)&&(/^https?:\/\//.test(l[1])||/\.(pdf|html?)$/i.test(l[1]))).map(([t,u])=>({t,u:/^https?:\/\//.test(u)?u:(w.folder?'images/'+w.folder.split('/').map(encodeURIComponent).join('/')+'/':'')+String(u).split('/').map(encodeURIComponent).join('/')})),
+ imgs:(w.images||[]).map(x=>Array.isArray(x)?{f:x[0],c:x[1]}:{f:x,c:''})}));
+/* a Place line that names a gallery (list in works.js) links, as a whole line, to its website */
+const placeHtml=p=>String(p).split('\n').map(line=>{const g=Object.entries(window.PLACES||{}).find(([n])=>line.includes(n));return g?`<a class="place" href="${esc(g[1])}" target="_blank" rel="noopener">${esc(line)}</a>`:esc(line)}).join('<br>');
+const ARROW='<svg class="arrow" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 8.5 8.5 1.5M3 1.5h5.5V7"/></svg>';
+let works=build(window.WORKS||[]);
+/* details: one paragraph per work, its first line (the title) in italics */
+const detHtml=w=>String(w.det||'').trim()?String(w.det).trim().split(/\n\s*\n/).map(par=>{const ls=par.split('\n').map(s=>esc(s.trim())).filter(Boolean);return ls.length?`<p class="det"><em>${ls[0]}</em>${ls.slice(1).map(l=>'<br>'+l).join('')}</p>`:''}).join(''):'';
+
+
+const T={
+ en:{about:['Based in Berlin.'],contact:'Contact',blog:'Blog',works:'Works',placeholder:'placeholder',sample:'Sample content: the artist, works and address are invented.'},
+ de:{about:['Lebt in Berlin.'],contact:'Kontakt',blog:'Blog',works:'Werke',placeholder:'Platzhalter',sample:'Beispielinhalt: Künstlerin, Werke und Adresse sind erfunden.'}
+};
+let lang='en';
+const $=id=>document.getElementById(id);
+const main=$('main');
+
+/* drawn placeholder pictures: soft organic forms, deterministic per seed */
+const rnd=s=>()=>((s=Math.imul(s^s>>>15,1|s)+0x6d2b79f5|0,((s^s>>>7)>>>0)/4294967296));
+function pic(seed,w=800,h=560){
+ const r=rnd(seed*9973);
+ let shapes='';
+ const n=2+Math.floor(r()*3);
+ for(let k=0;k<n;k++){
+  const cx=w*(.2+r()*.6),cy=h*(.35+r()*.4),rad=Math.min(w,h)*(.12+r()*.22),pts=9;
+  let d='';
+  const p=[];
+  for(let i=0;i<pts;i++){const a=i/pts*Math.PI*2,rr=rad*(.7+r()*.5);p.push([cx+Math.cos(a)*rr,cy+Math.sin(a)*rr*.8])}
+  p.forEach((q,i)=>{const n2=p[(i+1)%pts],mx=(q[0]+n2[0])/2,my=(q[1]+n2[1])/2;d+=(i?'':'M'+mx+' '+my)+' Q'+n2[0]+' '+n2[1]+' '+((n2[0]+p[(i+2)%pts][0])/2)+' '+((n2[1]+p[(i+2)%pts][1])/2)});
+  const tone=[ '#b9a89a','#8c7f78','#d8cfc6','#6e6460','#c4b3a3'][Math.floor(r()*5)];
+  shapes+=`<path d="${d}Z" fill="${tone}" opacity=".9"/>`;
+  if(r()>.4)shapes+=`<path d="M${cx} ${cy-rad*.6} C${cx+rad*.3} ${cy-rad*1.8},${cx+rad} ${h*.08},${cx+rad*1.4} 0" stroke="#5a524e" stroke-width="${2+r()*4}" fill="none"/>`;
+ }
+ const floor=h*(.82+r()*.08);
+ return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Placeholder image"><rect width="${w}" height="${floor}" fill="var(--soft)"/><rect y="${floor}" width="${w}" height="${h-floor}" fill="var(--mid)" opacity=".5"/>${shapes}</svg>`;
+}
+
+function renderList(cur){
+ $('list').innerHTML=works.map(w=>`<li><a href="${href(w.id)}"${w.id===cur?' class="on"':''}>${esc(w.lt||w.t)}</a></li>`).join('');
+}
+
+/* Info shows in the middle area, where the original site had it (about 30% from the left); the works list is hidden meanwhile */
+function about(){
+ $('list').hidden=true;$('info').hidden=true;
+ main.innerHTML=`<div class="about">${T[lang].about.map(p=>`<p>${p}</p>`).join('')}<p class="mail"></p></div>`;
+ /* the address is put together here, so it is not written out in the page's code for spam bots to find */
+ const u=['johannaodersky','studio'].join('.'),d=['gmail','com'].join('.'),a=document.createElement('a');
+ a.href='mailto:'+u+'@'+d;a.textContent=u+'@'+d;main.querySelector('.mail').append(a);
+}
+let textWatch=null;
+function watchText(){
+ if(textWatch)textWatch.disconnect();
+ textWatch=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.intersectionRatio>.6)),{threshold:[0,.6,1]});
+ requestAnimationFrame(()=>{const a=main.querySelector('.after');if(a)textWatch.observe(a)});
+}
+function work(w){
+ const L=T[lang],t=esc(w.t),y=esc(w.y);
+ const list=w.imgs.length?w.imgs:[{},{},{}];
+ const n=list.length;
+ /* the work's title, year and links take the place of the list */
+ $('info').innerHTML=`<h1${detHtml(w)?' class="vh"':''}>${t}</h1>${[y,esc(w.m).replace(/\n/g,'<br>'),esc(w.d),placeHtml(w.pl)].filter(Boolean).length?`<p>${[y,esc(w.m).replace(/\n/g,'<br>'),esc(w.d),placeHtml(w.pl)].filter(Boolean).join('<br>')}</p>`:''}${detHtml(w)}${w.links.length?`<p class="links">${w.links.map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}&nbsp;${ARROW}</a>`).join('<br>')}</p>`:''}`;
+ watchText();
+ main.innerHTML=`<article class="work" aria-label="${t}">
+ ${list.map((im,i)=>{
+  /* on johannaodersky.com the photo files carry the artist's name (johanna-odersky-time-keepers-1.jpg; build-site.mjs renames them) */
+  const file=PATHS&&w.folder&&!String(im.f).includes('/')?`${slug(ARTIST)}-${slug(w.folder)}-${im.f}`:String(im.f);
+  const src=im.f?(w.folder?'images/'+w.folder.split('/').map(encodeURIComponent).join('/')+'/':'images/')+file.split('/').map(encodeURIComponent).join('/'):'';
+  /* a video file in the Images list plays here; a .jpg with the same name is its poster */
+  const vid=/\.(mp4|webm|m4v|mov)$/i.test(src);
+  const media=!src?pic(w.seed*7+i):vid?`<video src="${esc(src)}" poster="${esc(src.replace(/\.[^.\/]+$/,'.jpg'))}" controls playsinline preload="none" aria-label="${t}, video"></video>`:`<img src="${esc(src)}" alt="${esc(ARTIST)}, ${im.c?esc(im.c):`${t}${n>1?`, image ${i+1} of ${n}`:''}`}" loading="${i?'lazy':'eager'}">`;
+  const cap=im.c?esc(im.c):(src?'':L.placeholder);
+  return `<figure>${media}${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`;
+ }).join('')}${w.text.length?`<div class="after"><div class="text">${w.text.map(x=>`<p>${esc(x)}</p>`).join('')}</div></div>`:''}</article>`;
+ main.querySelectorAll('.work img').forEach(img=>{const f=()=>{if(img.naturalHeight>img.naturalWidth)img.classList.add('tall')};img.complete?f():img.addEventListener('load',f,{once:true})});
+}
+function blog(){
+ const days=['14.11.26','02.10.26','19.08.26','30.06.26','11.05.26','03.03.26','21.01.26','08.12.25','15.10.25','27.07.25','09.05.25','22.02.25'];
+ main.innerHTML=`<div class="blog"><ul>${days.map((d,i)=>`<li>${pic(200+i*13,400,400)}<span>${d}</span></li>`).join('')}</ul></div>`;
+}
+
+function route(){
+ const h=here();
+ const w=works.find(x=>x.id===h);
+ if(PATHS)document.title=w?`${w.t} – ${ARTIST}`:h==='about'?`Info – ${ARTIST}`:ARTIST;
+ /* "Background: black" in a work's info.txt turns that work's page black */
+ document.documentElement.classList.toggle('dark',!!w&&/^(black|dark)$/i.test(w.bg.trim()));
+ renderList(w&&w.id);
+ $('list').hidden=!!w;$('info').hidden=!w;
+ /* the Blog link is off the menu for now; #blog still opens it */
+ ['works','about'].forEach(k=>$('nav-'+k).classList.toggle('on',h===k));
+ $('nav-works').classList.toggle('on',h==='works'||!!w);
+ if(w)work(w);else if(h==='about')about();else if(h==='blog')blog();else main.innerHTML='';
+ window.scrollTo(0,0);
+}
+/* "Works" always shows the list and clears the current work */
+$('nav-works').addEventListener('click',e=>{if(!PATHS&&location.hash==='#works'){e.preventDefault();route()}});
+/* on the real site, moving between works changes the address without reloading the page */
+if(PATHS){
+ $('nav-works').href='/';$('nav-about').href='/info/';
+ /* old links like johannaodersky.com/#w-time-keepers still work */
+ const fromHash=()=>{if(/^#(w-[\w-]+|about|works)$/.test(location.hash))history.replaceState(null,'',href(location.hash.slice(1)))};
+ fromHash();addEventListener('hashchange',fromHash);
+ document.addEventListener('click',e=>{
+  const a=e.target.closest('a');
+  if(!a||a.target||a.classList.contains('back')||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button||a.origin!==location.origin||!/^\/([a-z0-9-]+\/)?$/.test(a.pathname))return;
+  e.preventDefault();if(a.pathname!==location.pathname)history.pushState(null,'',a.pathname);route();
+ });
+ addEventListener('popstate',()=>{zoomClose();route()});
+}
+/* a link to a text page in the work's folder (.html) opens here, in place of the photos */
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a');if(!a)return;
+ if(a.classList.contains('back')){e.preventDefault();route();return}
+ const u=a.getAttribute('href')||'';
+ if(!/^images\/.+\.html?$/i.test(u))return;
+ e.preventDefault();
+ fetch(u).then(r=>r.ok?r.text():Promise.reject()).then(h=>{
+  const d=new DOMParser().parseFromString(h,'text/html');
+  d.querySelectorAll('script,style,link,iframe,object,embed,form').forEach(x=>x.remove());
+  d.querySelectorAll('*').forEach(x=>[...x.attributes].forEach(at=>{if(/^on/i.test(at.name)||/^\s*javascript:/i.test(at.value))x.removeAttribute(at.name)}));
+  main.innerHTML=`<div class="essay"><p><a href="${esc(PATHS?location.pathname:location.hash||'#')}" class="back">← Back</a></p>${d.body.innerHTML}</div>`;
+  window.scrollTo(0,0);
+ }).catch(()=>{});
+});
+/* photo on its own: arrow keys move to the previous/next photo of the same work */
+let zoomEl=null;
+function zoomShow(img){
+ if(!zoomEl){zoomEl=document.createElement('div');zoomEl.className='zoom';zoomEl.setAttribute('role','dialog');zoomEl.setAttribute('aria-modal','true');
+  zoomEl.innerHTML='<img alt="">';zoomEl.addEventListener('click',zoomClose);document.body.append(zoomEl)}
+ zoomEl.from=img;const z=zoomEl.querySelector('img');z.src=img.currentSrc||img.src;z.alt=img.alt;zoomEl.setAttribute('aria-label',img.alt);
+ document.documentElement.classList.add('zoomed');zoomEl.hidden=false;requestAnimationFrame(()=>zoomEl.classList.add('on'));
+}
+function zoomClose(){if(!zoomEl||zoomEl.hidden)return;zoomEl.classList.remove('on');zoomEl.hidden=true;document.documentElement.classList.remove('zoomed')}
+main.addEventListener('click',e=>{const img=e.target.closest('.work img');if(img)zoomShow(img)});
+addEventListener('keydown',e=>{
+ if(!zoomEl||zoomEl.hidden)return;
+ if(e.key==='Escape')zoomClose();
+ else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const all=[...main.querySelectorAll('.work img')],i=all.indexOf(zoomEl.from),n=all[i+(e.key==='ArrowRight'?1:-1)];if(n)zoomShow(n)}
+});
+addEventListener('hashchange',route);
+addEventListener('hashchange',zoomClose);
+/* each work's folder can hold an info.txt ("Title: …", "Year: …", "Images: 1, 3, 2", "Press review: https://…");
+   when present it replaces that work's details from works.js */
+const DRAFT=false;
+function readInfo(txt,w){
+ const o={title:'',listTitle:'',background:'',year:'',materials:'',dimensions:'',place:'',details:'',links:[]};let imgs=null;const caps={};let inDet=false,draftOnly=[];
+ const isKey=l=>/^\s*(list\s+title|title|background|year|materials|dimensions|place|images|details|caption\s+\S+)\s*:/i.test(l)||/^\s*[^:]+:\s*(https?:\/\/|\S+\.(pdf|html?)\s*$)/i.test(l);
+ txt.split(/\r?\n/).forEach(line=>{
+  if(/^\s*#/.test(line))return;
+  /* "Details:" collects the lines below it (an empty line starts a new work) until the next "Key:" line */
+  if(inDet&&!isKey(line)){o.details+='\n'+line.trim();return}
+  inDet=false;
+  if(/^\s*details\s*:/i.test(line)){inDet=true;o.details=line.replace(/^\s*details\s*:/i,'').trim();return}
+  const m=line.match(/^\s*([^:]+?)\s*:\s*(.*)$/);if(!m)return;
+  const k=m[1].toLowerCase(),v=m[2].trim();
+  if(k==='images')imgs=v.split(/[,\s]+/).filter(Boolean).map(x=>/\.(jpe?g|png|webp|gif|mp4|webm|m4v|mov)$/i.test(x)?x:x+'.jpg');
+  else if(/^caption\s+\S+$/.test(k))caps[k.split(/\s+/)[1].replace(/\.(jpe?g|png|webp|gif|mp4|webm|m4v|mov)$/i,'')]=v;
+  /* a second "Place:" or "Materials:" line shows on its own line under the first */
+  /* "List title:" is what the works list shows; the work's page keeps "Title:" */
+  /* "Draft only: 5b, 9" keeps those photos on the draft but leaves them off the main site */
+  else if(/^draft\s+only$/.test(k))draftOnly=v.split(/[,\s]+/).filter(Boolean).map(x=>x.replace(/\.(jpe?g|png|webp|gif|mp4|webm|m4v|mov)$/i,''));
+  else if(/^list\s+title$/.test(k))o.listTitle=v;
+  else if((k==='place'||k==='materials')&&o[k]&&v)o[k]+='\n'+v;
+  else if(k!=='links'&&k in o)o[k]=v;
+  /* a link can be a web address or a PDF in the work's folder, e.g. "Text: text.pdf" */
+  else if(/^https?:\/\//i.test(v)||/\.(pdf|html?)$/i.test(v))o.links.push([m[1].trim(),v]);
+ });
+ Object.assign(w,o,{title:o.title||w.title});
+ if(imgs)w.images=imgs;
+ /* "Caption 2: …" puts a line of text under photo 2 */
+ if(draftOnly.length)w.draftOnlyImages=draftOnly;
+ w.images=(w.images||[]).map(x=>{const f=Array.isArray(x)?x[0]:x,n=String(f).replace(/\.(jpe?g|png|webp|gif|mp4|webm|m4v|mov)$/i,'');return caps[n]?[f,caps[n]]:x});
+}
+const W=window.WORKS||[];
+Promise.all(W.map(w=>w.folder?fetch('images/'+w.folder.split('/').map(encodeURIComponent).join('/')+'/info.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():null).catch(()=>null):null))
+ .then(txts=>{txts.forEach((t,i)=>{if(t)readInfo(t,W[i])})})
+ .catch(()=>{})
+ /* photos named in "Draft only:" (info.txt) or draftOnlyImages (works.js) are left off the main site */
+ .then(()=>{if(!DRAFT)W.forEach(w=>{const h=(w.draftOnlyImages||[]).map(String);if(h.length)w.images=(w.images||[]).filter(x=>!h.includes(String(Array.isArray(x)?x[0]:x).replace(/\.(jpe?g|png|webp|gif|mp4|webm|m4v|mov)$/i,'')))});works=build(W)})
+ .catch(()=>{})
+ .finally(route);
+}
+</script>
+
+
+</body></html>
