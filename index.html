@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en" data-paths="1"><head>
 <meta charset="utf-8">
+<base href="/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Johanna Odersky</title>
-<meta name="claude:search" content="A minimal, text-first portfolio website for a visual artist based in Berlin. A list of works sits on the left and an Info link on the right; clicking a work shows its details in the left column and its photos and videos in one centred column, with links to exhibition texts. Resembles a quiet, hand-built gallery or artist homepage.">
 <style>
 :root,:root[data-theme]{color-scheme:light;--bg:#fff;--ink:#000;--soft:#ededed;--mid:#c9c9c9}
 :root.dark,:root.dark[data-theme]{color-scheme:dark;--bg:#000;--ink:#fff;--soft:#1c1c1c;--mid:#5a5a5a}
@@ -95,25 +94,35 @@ html{scroll-snap-type:y proximity}
 .essay .back{display:inline-block;margin-bottom:2.5em;text-decoration:none}
 @media(hover:hover){.essay .back:hover{font-weight:500}}
 </style>
+<meta name="description" content="Artist based in Berlin. Works and exhibitions.">
+<link rel="canonical" href="https://johannaodersky.com/">
+<meta property="og:title" content="Johanna Odersky">
+<meta property="og:url" content="https://johannaodersky.com/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Johanna Odersky","url":"https://johannaodersky.com/","author":{"@type":"Person","name":"Johanna Odersky","url":"https://johannaodersky.com/"}}</script>
 </head>
 <body>
 <header>
- <div class="l"><a href="#works" id="nav-works">Works</a></div>
+ <div class="l"><a href="/" id="nav-works">Works</a></div>
  <div class="r">
-  <a href="#about" id="nav-about">Info</a>
+  <a href="/info/" id="nav-about">Info</a>
  </div>
 </header>
-<nav class="idx" aria-label="Works"><ul id="list"></ul><div id="info" hidden></div></nav>
+<nav class="idx" aria-label="Works"><ul id="list"><li><a href="/6-circles-20-pairs/">6 circles, 20 pairs</a></li><li><a href="/of-bodies-of-cities/">Of Bodies, Of Cities</a></li><li><a href="/everyday-encores/">Everyday Encores</a></li><li><a href="/memory-aids/">Memory Aids</a></li><li><a href="/where-water-touches-all-around/">Where Water Touches All Around</a></li><li><a href="/voyeuse/">Voyeuse</a></li><li><a href="/paintings/">Paintings (2020–2021)</a></li><li><a href="/time-keepers/">Time Keepers</a></li></ul><div id="info" hidden=""></div></nav>
 <main id="main"></main>
 
-<script src="works.js?v=0d3adf606a"></script>
+<script src="works.js?v=ad5739e569"></script>
 <script>/* entries marked hidden: true are kept in works.js but not shown; draftOnly ones only show in the draft */window.WORKS=(window.WORKS||[]).filter(w=>!w.hidden&&!w.draftOnly)</script>
 <script>
 {
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const slug=v=>String(v).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+/* on johannaodersky.com (built by build-site.mjs) every work has its own address, e.g. /time-keepers/;
+   the drafts use #w-time-keepers. ARTIST goes only into hidden text: photo descriptions and the tab title */
+const PATHS=document.documentElement.dataset.paths==='1',ARTIST='Johanna Odersky';
+const href=k=>!PATHS?'#'+k:!k||k==='works'?'/':k==='about'?'/info/':'/'+k.replace(/^w-/,'')+'/';
+const here=()=>{if(!PATHS)return location.hash.slice(1);const p=location.pathname.replace(/^\/+|\/+$/g,'');return !p?'':p==='info'?'about':'w-'+p};
 const build=list=>list.map((w,i)=>({t:w.title||'Untitled',lt:w.listTitle||'',bg:w.background||'',y:w.year??'',m:w.materials||'',d:w.dimensions||'',pl:w.place||'',det:w.details||'',
- id:'w-'+slug(w.folder||w.title||i),folder:w.folder||'',seed:i+3,
+ id:'w-'+slug(w.address||w.folder||w.title||i),folder:w.folder||'',seed:i+3,
  text:(Array.isArray(w.text)?w.text:w.text?[w.text]:[]).map(String),
  links:(w.links||[]).filter(l=>Array.isArray(l)&&(/^https?:\/\//.test(l[1])||/\.(pdf|html?)$/i.test(l[1]))).map(([t,u])=>({t,u:/^https?:\/\//.test(u)?u:(w.folder?'images/'+w.folder.split('/').map(encodeURIComponent).join('/')+'/':'')+String(u).split('/').map(encodeURIComponent).join('/')})),
  imgs:(w.images||[]).map(x=>Array.isArray(x)?{f:x[0],c:x[1]}:{f:x,c:''})}));
@@ -154,7 +163,7 @@ function pic(seed,w=800,h=560){
 }
 
 function renderList(cur){
- $('list').innerHTML=works.map(w=>`<li><a href="#${w.id}"${w.id===cur?' class="on"':''}>${esc(w.lt||w.t)}</a></li>`).join('');
+ $('list').innerHTML=works.map(w=>`<li><a href="${href(w.id)}"${w.id===cur?' class="on"':''}>${esc(w.lt||w.t)}</a></li>`).join('');
 }
 
 /* Info shows in the middle area, where the original site had it (about 30% from the left); the works list is hidden meanwhile */
@@ -180,10 +189,12 @@ function work(w){
  watchText();
  main.innerHTML=`<article class="work" aria-label="${t}">
  ${list.map((im,i)=>{
-  const src=im.f?(w.folder?'images/'+w.folder.split('/').map(encodeURIComponent).join('/')+'/':'images/')+String(im.f).split('/').map(encodeURIComponent).join('/'):'';
+  /* on johannaodersky.com the photo files carry the artist's name (johanna-odersky-time-keepers-1.jpg; build-site.mjs renames them) */
+  const file=PATHS&&w.folder&&!String(im.f).includes('/')?`${slug(ARTIST)}-${slug(w.folder)}-${im.f}`:String(im.f);
+  const src=im.f?(w.folder?'images/'+w.folder.split('/').map(encodeURIComponent).join('/')+'/':'images/')+file.split('/').map(encodeURIComponent).join('/'):'';
   /* a video file in the Images list plays here; a .jpg with the same name is its poster */
   const vid=/\.(mp4|webm|m4v|mov)$/i.test(src);
-  const media=!src?pic(w.seed*7+i):vid?`<video src="${esc(src)}" poster="${esc(src.replace(/\.[^.\/]+$/,'.jpg'))}" controls playsinline preload="none" aria-label="${t}, video"></video>`:`<img src="${esc(src)}" alt="${t}${n>1?`, image ${i+1} of ${n}`:''}" loading="${i?'lazy':'eager'}">`;
+  const media=!src?pic(w.seed*7+i):vid?`<video src="${esc(src)}" poster="${esc(src.replace(/\.[^.\/]+$/,'.jpg'))}" controls playsinline preload="none" aria-label="${t}, video"></video>`:`<img src="${esc(src)}" alt="${esc(ARTIST)}, ${im.c?esc(im.c):`${t}${n>1?`, image ${i+1} of ${n}`:''}`}" loading="${i?'lazy':'eager'}">`;
   const cap=im.c?esc(im.c):(src?'':L.placeholder);
   return `<figure>${media}${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`;
  }).join('')}${w.text.length?`<div class="after"><div class="text">${w.text.map(x=>`<p>${esc(x)}</p>`).join('')}</div></div>`:''}</article>`;
@@ -195,8 +206,9 @@ function blog(){
 }
 
 function route(){
- const h=location.hash.slice(1);
+ const h=here();
  const w=works.find(x=>x.id===h);
+ if(PATHS)document.title=w?`${w.t} – ${ARTIST}`:h==='about'?`Info – ${ARTIST}`:ARTIST;
  /* "Background: black" in a work's info.txt turns that work's page black */
  document.documentElement.classList.toggle('dark',!!w&&/^(black|dark)$/i.test(w.bg.trim()));
  renderList(w&&w.id);
@@ -208,7 +220,20 @@ function route(){
  window.scrollTo(0,0);
 }
 /* "Works" always shows the list and clears the current work */
-$('nav-works').addEventListener('click',e=>{if(location.hash==='#works'){e.preventDefault();route()}});
+$('nav-works').addEventListener('click',e=>{if(!PATHS&&location.hash==='#works'){e.preventDefault();route()}});
+/* on the real site, moving between works changes the address without reloading the page */
+if(PATHS){
+ $('nav-works').href='/';$('nav-about').href='/info/';
+ /* old links like johannaodersky.com/#w-time-keepers still work */
+ const fromHash=()=>{if(/^#(w-[\w-]+|about|works)$/.test(location.hash))history.replaceState(null,'',href(location.hash.slice(1)))};
+ fromHash();addEventListener('hashchange',fromHash);
+ document.addEventListener('click',e=>{
+  const a=e.target.closest('a');
+  if(!a||a.target||a.classList.contains('back')||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button||a.origin!==location.origin||!/^\/([a-z0-9-]+\/)?$/.test(a.pathname))return;
+  e.preventDefault();if(a.pathname!==location.pathname)history.pushState(null,'',a.pathname);route();
+ });
+ addEventListener('popstate',()=>{zoomClose();route()});
+}
 /* a link to a text page in the work's folder (.html) opens here, in place of the photos */
 document.addEventListener('click',e=>{
  const a=e.target.closest('a');if(!a)return;
@@ -220,7 +245,7 @@ document.addEventListener('click',e=>{
   const d=new DOMParser().parseFromString(h,'text/html');
   d.querySelectorAll('script,style,link,iframe,object,embed,form').forEach(x=>x.remove());
   d.querySelectorAll('*').forEach(x=>[...x.attributes].forEach(at=>{if(/^on/i.test(at.name)||/^\s*javascript:/i.test(at.value))x.removeAttribute(at.name)}));
-  main.innerHTML=`<div class="essay"><p><a href="${esc(location.hash||'#')}" class="back">← Back</a></p>${d.body.innerHTML}</div>`;
+  main.innerHTML=`<div class="essay"><p><a href="${esc(PATHS?location.pathname:location.hash||'#')}" class="back">← Back</a></p>${d.body.innerHTML}</div>`;
   window.scrollTo(0,0);
  }).catch(()=>{});
 });
@@ -283,5 +308,6 @@ Promise.all(W.map(w=>w.folder?fetch('images/'+w.folder.split('/').map(encodeURIC
  .finally(route);
 }
 </script>
-</body>
-</html>
+
+
+</body></html>
